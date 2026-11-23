@@ -1,0 +1,27 @@
+Subject: Stop screenshot notifications from leaving processes behind
+
+The "Open folder" button makes notify-send wait until the notification is
+clicked or closed. When it just expires, notify-send and the screenshot
+script stay alive forever, so every screenshot or recording leaks two
+processes (about 6 MB each). Give up waiting after 60 seconds.
+
+--- a/src/scripts/screenshot.sh	2026-09-22 08:42:19.084266080 +0700
++++ b/src/scripts/screenshot.sh	2026-11-23 22:53:02.884038255 +0700
+@@ -94,7 +94,7 @@
+                 notif_action="$(t "screenshot.notifications.open_folder")"
+                 notif_title="$(t "screenshot.notifications.recording_saved_title")"
+                 notif_body="$(t "screenshot.notifications.recording_saved_body" "file=$(basename "$FINAL_FILE")" "folder=$RECORD_DIR")"
+-                ACTION=$(notify-send -a "$notif_app" -i "$NOTIF_ICON" -h "string:image-path:$NOTIF_ICON" -A "default=$notif_action" "$notif_title" "$notif_body")
++                ACTION=$(timeout 60 notify-send -a "$notif_app" -i "$NOTIF_ICON" -h "string:image-path:$NOTIF_ICON" -A "default=$notif_action" "$notif_title" "$notif_body")
+                 rm -f "$VIDEO_THUMB"
+                 if [ "$ACTION" = "default" ]; then
+                     if command -v nautilus &> /dev/null; then
+@@ -337,7 +337,7 @@
+             notif_action="$(t "screenshot.notifications.open_folder")"
+             notif_title="$(t "screenshot.notifications.screenshot_saved_title")"
+             notif_body="$(t "screenshot.notifications.screenshot_saved_body" "file=Screenshot_$time.png" "folder=$SAVE_DIR")"
+-            ACTION=$(notify-send -a "$notif_app" -i "$FILENAME" -h "string:image-path:$FILENAME" -A "default=$notif_action" "$notif_title" "$notif_body")
++            ACTION=$(timeout 60 notify-send -a "$notif_app" -i "$FILENAME" -h "string:image-path:$FILENAME" -A "default=$notif_action" "$notif_title" "$notif_body")
+             if [ "$ACTION" = "default" ]; then
+                 if command -v nautilus &> /dev/null; then
+                     nautilus "$SAVE_DIR"
