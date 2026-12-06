@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Keep workspaces numbered without gaps: occupied workspaces are always 1, 2, 3, ...
-An empty workspace that is currently focused goes last.
-Windows are not moved; only the workspace ID is changed (change_id)."""
+"""Rapatkan nomor workspace otomatis: yang ada isinya selalu jadi 1, 2, 3, ...
+tanpa bolong. Workspace kosong yang sedang dibuka ditaruh paling belakang.
+Jendela tidak dipindah, cuma ID workspace-nya yang diganti (change_id)."""
 import json
 import os
 import socket
@@ -29,7 +29,7 @@ def change_id(pairs):
 def compact():
     workspaces = hyprctl_json("workspaces") or []
     active = (hyprctl_json("activeworkspace") or {}).get("id")
-    # only regular numbered workspaces (not special / named)
+    # hanya workspace biasa bernomor (bukan special / named)
     normal = [w for w in workspaces if w["id"] > 0 and w["name"] == str(w["id"])]
     occupied = sorted(w["id"] for w in normal if w["windows"] > 0)
     order = occupied + ([active] if active and active > 0 and active not in occupied
@@ -38,7 +38,7 @@ def compact():
     moves = [(ws, t) for ws, t in targets.items() if ws != t]
     if not moves:
         return
-    # move other (empty, unfocused) workspaces out of the way of target IDs
+    # workspace lain (kosong, tidak aktif) yang menghalangi nomor tujuan disingkirkan
     blockers = [w["id"] for w in normal if w["id"] not in targets and w["id"] <= len(order)]
     first = [(ws, 1000 + i) for i, ws in enumerate(blockers)]
     first += [(ws, 2000 + i) for i, (ws, _) in enumerate(moves)]

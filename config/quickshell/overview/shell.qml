@@ -1,6 +1,6 @@
-// GNOME-style overview: Super+Tab shows every workspace; drag a window onto
-// another workspace to move it. Click a window to focus it, click a workspace to go there.
-// Runs as its own Quickshell config so Serpantinum updates never overwrite it.
+// Overview ala GNOME: Super+Tab -> semua workspace kelihatan, jendela bisa
+// di-drag ke workspace lain. Klik jendela = fokus ke situ, klik workspace = pindah.
+// Terpisah dari Serpantinum supaya tidak tertimpa waktu update.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -62,10 +62,10 @@ ShellRoot {
         readonly property int wsCount: {
             let m = activeWs;
             for (const t of windows) m = Math.max(m, wsOf(t));
-            return m + 1; // one empty slot at the end to create a new workspace
+            return m + 1; // satu slot kosong di ujung buat bikin workspace baru
         }
 
-        // dragged window position (stage coordinates)
+        // posisi drag jendela (koordinat stage)
         property var dragTop: null
         property real dragW: 0
         property real dragH: 0
@@ -219,7 +219,7 @@ ShellRoot {
                 }
             }
 
-            // the window being dragged follows the cursor
+            // jendela yang sedang di-drag, ikut kursor
             Item {
                 visible: win.dragTop !== null
                 width: win.dragW

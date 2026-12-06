@@ -134,6 +134,8 @@ chmod +x "$HOME/.config/hypr/scripts/"*.sh "$HOME/.config/hypr/scripts/"*.py
 backup_and_copy "$DOTS/config/quickshell/overview" "$HOME/.config/quickshell/overview"
 
 backup_and_copy "$DOTS/config/ghostty" "$HOME/.config/ghostty"
+sed -i "s|__HOME__|$HOME|g" "$HOME/.config/ghostty/config"
+install -Dm755 "$DOTS/scripts/ghostty-tmux" "$HOME/.local/bin/ghostty-tmux"
 
 # cava + fastfetch configs come from upstream Serpantinum
 for cfg in cava fastfetch; do

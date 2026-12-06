@@ -1,7 +1,7 @@
 {
   "general": {
     "language": "en",
-    "avatarPath": "",
+    "avatarPath": "__HOME__/Pictures/Wallpapers/rimuru/rimuru-7.jpg",
     "muteSfx": false,
     "weatherInterval": 15,
     "weatherUnit": "metric",
@@ -88,7 +88,7 @@
     }
   },
   "idle": {
-    "enabled": true,
+    "enabled": false,
     "actions": {
       "dim": {
         "id": "dim",
@@ -123,7 +123,7 @@
       "suspend": {
         "id": "suspend",
         "timeout": 600,
-        "enabled": true,
+        "enabled": false,
         "respectInhibitors": true,
         "mprisInhibit": false,
         "command": "",
@@ -133,18 +133,20 @@
     }
   },
   "notifications": {
-    "verticalPosition": 8,
-    "horizontalPosition": 50,
     "dnd": false,
     "position": "top center",
     "sound": true,
-    "soundFile": "__HOME__/.local/share/serpantinum/src/assets/sounds/notifications/Sine.wav"
+    "soundFile": "__HOME__/.local/share/serpantinum/src/assets/sounds/notifications/Sine.wav",
+    "horizontalPosition": 50,
+    "verticalPosition": 8
   },
   "display": {
     "monitors": {
       "eDP-1": {
-        "enabled": false,
-        "scale": 1.2
+        "enabled": true,
+        "scale": 1.2,
+        "temperature": 30,
+        "auto": false
       }
     }
   },
@@ -187,13 +189,13 @@
         "name": "Obsidian",
         "comment": "Knowledge base / markdown notes",
         "desktop_id": "obsidian",
-        "icon": "__HOME__/.local/share/icons/hicolor/256x256/apps/obsidian.png"
+        "icon": "obsidian"
       },
       {
         "name": "Orca",
-        "comment": "IDE for parallel agentic development",
+        "comment": "Next-gen IDE for parallel agentic development",
         "desktop_id": "orca",
-        "icon": "__HOME__/.local/share/icons/hicolor/256x256/apps/orca.png"
+        "icon": "orca-ide"
       },
       {
         "name": "Visual Studio Code",
@@ -226,6 +228,12 @@
         "icon": "firefox"
       },
       {
+        "name": "Database",
+        "comment": "Nyalakan atau matikan MariaDB dan PostgreSQL",
+        "desktop_id": "db-toggle",
+        "icon": "__HOME__/.local/share/icons/hicolor/256x256/apps/db-toggle.png"
+      },
+      {
         "name": "WordCraft",
         "comment": "Write documents; open and save Word files",
         "desktop_id": "ai.storyteller.wordcraft",
@@ -255,5 +263,8 @@
     "visibleElements": 20,
     "hoverScale": 112,
     "cascadeScale": true
+  },
+  "widgets": {
+    "hideBarInRedactor": false
   }
 }

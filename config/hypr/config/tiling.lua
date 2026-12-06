@@ -1,36 +1,35 @@
--- Part of fedora-hyprland-serpantinum-dotfiles.
--- Predictable dwindle tiling: new windows always open to the right/bottom,
--- splits stay put when resizing, and dialogs/popups are not tiled.
+-- Tiling dwindle yang natural: jendela baru selalu muncul di kanan/bawah,
+-- split tidak lompat-lompat waktu resize, dan dialog/popup tidak ikut di-tile.
 hl.config({
   dwindle = {
-    preserve_split = true,   -- keep split direction after closing/resizing
-    force_split = 2,         -- new window always right/bottom (not based on cursor position)
+    preserve_split = true,   -- arah split tetap setelah jendela ditutup/diresize
+    force_split = 2,         -- jendela baru selalu di kanan/bawah (bukan ikut posisi mouse)
     smart_resizing = true,
-    split_width_multiplier = 1.2, -- wide screens: prefer side-by-side splits
+    split_width_multiplier = 1.2, -- layar lebar: lebih cenderung split kiri-kanan
   },
   binds = {
     movefocus_cycles_fullscreen = false,
   },
   gestures = {
-    workspace_swipe_use_r = true, -- 3-finger swipe goes 1-2-3-4-5, does not skip empty workspaces
+    workspace_swipe_use_r = true, -- swipe 3 jari urut 1-2-3-4-5, workspace kosong tidak dilewati
   },
 })
 
--- Apps (Chrome etc.) request maximize on their own and break tiling. Ignore it.
+-- App (Chrome dkk.) minta maximize sendiri -> bikin tiling kacau. Abaikan.
 hl.window_rule({
   name = "suppress-maximize-events",
   match = { class = ".*" },
   suppress_event = "maximize",
 })
 
--- Empty XWayland windows (drag handles/tooltips) must not steal focus
+-- Jendela XWayland kosong (drag handle/tooltip) jangan curi fokus
 hl.window_rule({
   name = "fix-xwayland-drags",
   match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
   no_focus = true,
 })
 
--- Dialogs & small utilities: float centered instead of tiling
+-- Dialog & utilitas kecil: float di tengah, jangan dipaksa tile
 hl.window_rule({
   name = "float-dialogs",
   match = { title = "^(Open File|Open Folder|Save File|Save As|Select a File|Choose Files|File Upload|Open|Save|Rename.*|Properties|.* Properties|Confirm.*|Authentication Required)$" },
@@ -52,7 +51,7 @@ hl.window_rule({
   center = true,
 })
 
--- Chrome/Firefox Picture-in-Picture: floating and pinned to all workspaces
+-- Picture-in-Picture Chrome/Firefox: melayang, nempel di semua workspace
 hl.window_rule({
   name = "pip",
   match = { title = "^(Picture.in.[Pp]icture)$" },

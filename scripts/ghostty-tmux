@@ -1,0 +1,9 @@
+#!/bin/sh
+# Dipanggil ghostty untuk tiap tab/jendela: shell biasa, tapi di dalam tmux tak terlihat
+# supaya negi bisa baca terminalnya dari HP. Tutup tab = session-nya ikut dimatikan, walau
+# HP masih menempel ke session itu.
+command -v tmux >/dev/null || exec "${SHELL:-/bin/bash}" -l
+T="tmux -L ghostty -f $HOME/.config/ghostty/tmux.conf"
+s=$($T new-session -d -P -F '#{session_id}') || exec "${SHELL:-/bin/bash}" -l
+trap '$T kill-session -t "$s" 2>/dev/null; exit 0' HUP TERM INT EXIT
+$T attach-session -t "$s"
